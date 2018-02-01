@@ -1,7 +1,7 @@
 # PIDFlight Lapの評価
 
-VTXの電波を使用した安価なラップシステム[PIDFlight Lap](https://www.pidflight.com/pidflight-lap/)
-を試す。
+VTXの電波を使用した安価なラップシステム [PIDFlight Lap](https://www.pidflight.com/pidflight-lap/)
+を試す。各種セットアップ作業やアプリの実行には、MacBook Pro(High Sierra)を使用する。
 
 ## 1. 計測デバイスの製作
 
@@ -9,7 +9,7 @@ VTXの電波を使用した安価なラップシステム[PIDFlight Lap](https:/
 
 ### 必要な物
 
-MacBook Pro(High Sierra 10.13.3)を使用し、計測デバイスとの接続やアプリの実行を行う。追加で購入する物は以下のとおり。
+追加で購入する物は以下のとおり。
 
 |品名|役割|参考価格|
 |---|---|--:|
@@ -20,7 +20,7 @@ MacBook Pro(High Sierra 10.13.3)を使用し、計測デバイスとの接続や
 | [1/4Wカーボン抵抗1kΩ](https://www.marutsu.co.jp/GoodsDetail.jsp?q=C041K00JT&salesGoodsCode=107022) | 回路の構成 | 120円 | 
 | ジャンパワイヤー | 回路の構成 | 300円 |
 
-参考価格の合計は2,350円。コストを抑えるために、Arduino Nanoは互換機を使用、オプションの無線通信モジュールやブザーは省略している。抵抗は3個あれば良いが、100個セットでの購入となった。
+参考価格の合計は2,350円。コストを抑えるために、Arduino Nanoは互換機を使用、オプションの無線通信モジュールやブザーは省略している。抵抗は3個あれば良いが、100個単位で販売されている場合が多い。
 
 ### ファームウェアの書き込み
 
@@ -28,7 +28,7 @@ ArduinoにPIDFlight Lapの公式ファームウェアを書き込む。
 
 Arduino互換機に、USBシリアル変換チップとしてCH340Gが搭載されている場合は、事前に[CH340/CH341ドライバーMac用](http://www.wch.cn/download/CH341SER_MAC_ZIP.html)をインストールしておく。
 
-ファームウェアは2.7.0を使用。これは[公式サイト](https://www.pidflight.com/pidflight-lap/build-your-own/)からダウンロードできる。ファームウェアの書き込みは、Arduino IDEに同梱されるavrdudeコマンドで実行する。実行例は以下のとおり。
+ファームウェアは2.7.0を使用。これは[公式サイト](https://www.pidflight.com/pidflight-lap/build-your-own/)からダウンロードできる。ファームウェアの書き込みには、Arduino IDEに同梱されるavrdudeコマンドを使用する。実行例は以下のとおり。
 
 ```bash
 $ cd /Applications/Arduino.app/Contents/Java/hardware/tools/avr
@@ -44,10 +44,30 @@ $ rm pidflightlap_2.7.0_PDFL.hex
 
 公式サイトの[回路図(PDF)](https://www.pidflight.com/download/303/)や[動画](https://youtu.be/JMmCdtzB3pc)を参考に、回路を製作する。今回は必要最小限の部品構成としているので、[動画の中で表示される回路図](https://youtu.be/JMmCdtzB3pc?t=21s)と同じ構成となる。
 
-## 2. 公式アプリでのラップ計測
+![device01](img/pfl_device_01.jpg)
 
-![Screen01](img/pfl_app_01.png)
+## 2. 公式アプリでの動作確認
 
-![Screen01](img/pfl_app_01.png)
+### アプリのインストール
+
+[公式サイト](https://www.pidflight.com/pidflight-lap/)よりmacOS用のアプリ(GUI)2.0.4をダウンロードし、インストールする。(Chrome App版でも動作や外観はほとんど同じようである)
+
+### デバイスの動作確認
+
+MacBookと計測デバイスをUSBケーブルで接続、アプリを起動し、Arduinoのシリアルポートを選択しConnectすると、「Devices」の画面が表示される。
+
+PIDFlight Lapでは、一つの物理デバイスに複数の仮想デバイスを収容し、複数の周波数の計測が可能となっている。下の図の例では5705, 5740, 5800Mhzの3つの周波数を設定している。
+
+![app01](img/pfl_app_01.png)
+
+「RSSI」の画面では、RSSI(受信信号強度)の変化をグラフで確認できる。例えば、5705Mhzで送信するVTXの電源を一瞬投入すると、下の図のように、Device 2(5740Mhz)のRSSIのみが一瞬上昇することが確認できる。
+
+![app02](img/pfl_app_02.png)
+
+RSSIのthreshold(しきい値)は、デフォルトで200となっている。この場合、RSSIが200を超えて再び200を下回るまでの区間を対象として、RSSIのピーク(=ドローンが最も近づいた)タイミングで、ラップを記録するものと想像できる。
+
+### ラップ計測
+
+未確認
 
 以上
