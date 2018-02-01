@@ -46,4 +46,8 @@ $ rm pidflightlap_2.7.0_PDFL.hex
 
 ## 2. 公式アプリでのラップ計測
 
+![Screen01](img/pfl_app_01.png)
+
+![Screen01](img/pfl_app_01.png)
+
 以上
