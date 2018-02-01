@@ -42,9 +42,7 @@ $ rm pidflightlap_2.7.0_PDFL.hex
 
 ### 回路の製作
 
-公式サイトの[回路図(PDF)](https://www.pidflight.com/download/303/)や[動画](https://youtu.be/JMmCdtzB3pc)を参考に、回路を製作する。
-
-今回は必要最小限の部品構成としているので、[動画の中で表示される回路図](https://youtu.be/JMmCdtzB3pc?t=21s)と同じ構成となる。
+公式サイトの[回路図(PDF)](https://www.pidflight.com/download/303/)や[動画](https://youtu.be/JMmCdtzB3pc)を参考に、回路を製作する。今回は必要最小限の部品構成としているので、[動画の中で表示される回路図](https://youtu.be/JMmCdtzB3pc?t=21s)と同じ構成となる。
 
 ![device01](img/pfl_device_01.jpg)
 
