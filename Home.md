@@ -1,1 +1,1 @@
-Welcome to the tinyviewplus wiki!
+Welcome to the Tiny View Plus wiki!
